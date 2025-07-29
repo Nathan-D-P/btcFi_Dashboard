@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: btcfi-dashboard
+    env: python
+    buildCommand: ""
+    startCommand: python btcFi-alert.py
+    plan: free
+    branch: main
+
+  - type: cron
+    name: fetch-pool-data
+    env: python
+    schedule: "@hourly"
+    command: python fetch_and_update.py
+    branch: main
