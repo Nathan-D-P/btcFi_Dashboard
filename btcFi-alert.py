@@ -342,8 +342,7 @@ body.dark-mode .explanation-card {
       <img src="{{ url_for('static', filename='img/btc.png') }}" alt="BTC" style="height: 20px; vertical-align: middle; margin-right: 6px;">
       <strong>BTCFi Dashboard</strong>
     </span>
-    
-    <a href="/">🏠 Home</a>
+  
     <a href="#top-pools">🏆 Top Pools</a>
     <a href="#roi">📈 ROI Calculator</a>
     <a href="#babylon-pools">🔒 Babylon</a>
@@ -782,4 +781,3 @@ def history_symbol(symbol):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-
