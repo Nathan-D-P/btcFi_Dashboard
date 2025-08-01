@@ -423,6 +423,15 @@ body.dark-mode .explanation-card {
 
 
   <script>
+
+      function getRiskColor(risk) {
+      if (!risk || risk === "N/A") return "gray";
+      if (risk === "High") return "red";
+      if (risk === "Medium") return "orange";
+      if (risk === "Low") return "green";
+      return "gray";
+    }
+
     const getApyClass = apy => {
       if (apy >= 10) return "high";
       if (apy >= 5) return "medium";
@@ -468,7 +477,8 @@ body.dark-mode .explanation-card {
             </div>
             <div>
               <span class="apy">${pool.apy.toFixed(2)}%</span>
-              <span style="margin-left:10px; font-size: 0.85em; color: red;">Risk: ${pool.risk || "N/A"}</span>
+              <span style="margin-left:10px; font-size: 0.85em; color: ${getRiskColor(pool.risk)};">Risk: ${pool.risk || "N/A"}</span>
+
             </div>
           </div>
         `).join("");
@@ -533,6 +543,8 @@ body.dark-mode .explanation-card {
                 <span style="margin-left:8px; font-size: 0.9em; color: gray;">(${pool.project})</span>
               </span>
               <span class="apy">${pool.apy.toFixed(2)}%</span>
+              <span style="margin-left:10px; font-size: 0.85em; color: ${getRiskColor(pool.risk)};">Risk: ${pool.risk || "N/A"}</span>
+
             </div>`;
 
           });
@@ -585,7 +597,6 @@ function calculateROI() {
   document.getElementById("roi-result").textContent =
     `📈 After ${days} days, your $${amount.toFixed(2)} could become $${estimated.toFixed(2)} (+$${earned.toFixed(2)}).`;
 }
-
 
     window.onload = loadData;
   </script>
