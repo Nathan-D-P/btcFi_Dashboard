@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask / Python environment
+.env
+.venv/
+venv/
+ENV/
+env/
+*.env
+
+# SQLite database
+*.db
+*.sqlite3
+
+# MacOS / Windows system files
+.DS_Store
+Thumbs.db
+
+# Logs and cache
+*.log
+*.pid
+*.pyc
+.cache/
+*.bak
+
+# VSCode
+.vscode/
+
+# Pytest / coverage / test cache
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Node / Frontend (if used)
+node_modules/
+
+# Render deploy files (optional, if auto-generated)
+*.render-build/
